@@ -75,6 +75,7 @@ class CollectiveProdTest(parameterized.TestCase):
     if jax.__version_info__ < (0, 12, 1):
       self.skipTest(f"ALL2ALL requires JAX >= 0.12.1 (got {jax.__version__}).")
     helper_util.skip_unless_supported(self, min_devices=2)
+    helper_util.skip_unless_sparse_core(self)
     super().setUp()
 
   @parameterized.product(

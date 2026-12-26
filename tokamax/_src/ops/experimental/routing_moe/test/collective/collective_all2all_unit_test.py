@@ -45,6 +45,7 @@ def _skip_unless_all2all_supported(test_case: absltest.TestCase) -> None:
     test_case.skipTest(
         f"ALL2ALL requires JAX >= 0.12.1 (got {jax.__version__})."
     )
+  helper_util.skip_unless_sparse_core(test_case)
 
 
 def _run_sharded_all2all(

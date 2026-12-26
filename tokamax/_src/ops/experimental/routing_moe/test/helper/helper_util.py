@@ -58,12 +58,20 @@ def skip_unless_supported(
   if block_scaled_case and not block_scaled.is_available():
     test_case.skipTest("Block-scaled matmul is not available in OSS.")
   tpu_info, device_count = _tpu_info_and_device_count(test_case, topology)
-  if tpu_info.generation < 6:
-    test_case.skipTest("Only validated on TPU generation >= 6.")
+  if tpu_info.generation < 5:
+    test_case.skipTest("Only enabled on TPU generation >= 5.")
   if device_count < min_devices:
     test_case.skipTest(f"Requires at least {min_devices} devices.")
   if block_scaled_case and not tpu_info.supports_block_scaled:
     test_case.skipTest("Block-scaled matmul requires TPU_8T or newer.")
+
+
+def skip_unless_sparse_core(test_case: absltest.TestCase) -> None:
+  """Skips `test_case` unless running on a TPU with SparseCore."""
+  if jax.default_backend() != "tpu":
+    test_case.skipTest("Only supported on TPUs.")
+  if extended_tpu_info.get_extended_tpu_info().sparse_core is None:
+    test_case.skipTest("ALL2ALL requires SparseCore.")
 
 
 def skip_unless_block_scaled_supported(

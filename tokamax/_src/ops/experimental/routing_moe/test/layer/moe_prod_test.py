@@ -294,6 +294,7 @@ class MoEProdTest(moe_test_base.MoETestCase):
     # TODO: Remove once minimum JAX >= 0.12.1.
     if jax.__version_info__ < (0, 12, 1):
       self.skipTest(f"ALL2ALL requires JAX >= 0.12.1 (got {jax.__version__}).")
+    helper_util.skip_unless_sparse_core(self)
     case = helper_cases.Case(
         f"{shape.name}_{num_tokens}_ep{ep}_a2a",
         shape,
